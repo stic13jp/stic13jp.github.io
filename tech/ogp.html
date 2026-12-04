@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+<link rel="icon" href="../favicon.ico" />
+<link rel="stylesheet" href="../default.css" type="text/css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta property="og:title" content="Technical Note: OGP" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://stic13jp.github.io/tech/ogp.html" />
+<meta property="og:image" content="https://stic13jp.github.io/image/stic09e.gif" />
+<meta property="og:site_name" content="HOLD Web Site" />
+<meta property="og:description" content="OGP" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@stic13jp" />
+<meta name="twitter:title" content="Technical Note: OGP - HOLD Web Site" />
+<meta name="twitter:description" content="OGP" />
+<title>OGP - HOLD Web Site</title>
+</head>
+<body>
+<h3>OGP</h3>
+<h4>プレビュー/サムネイル表示</h4>
+<p>
+　SNS(facebookとかX/Twitterとか)で、とあるリンク先記事について言及したいとき、URLを入力したタイミングでリンク先記事をプレビュー/サムネイル表示してくれる。だいぶ前から機能自体の存在は知っていたけど、名前は知らんかった。グーグル先生ではなくチャッピー(ChatGPT)に聞いてみたら、OGP(Open Graph Protocol)というらしい。X/Twitterの場合は微妙に実装が異なっていて、Twitter Cardという別のmetaタグを書く。
+</p><p>
+　入力したリンク先のmetaタグを読んで、OGP情報を取得する必要がある……のだが、そのリンク先記事を自分が書いている場合、なにを取得させればよいのかは&quot;わかっている&quot;ので、自身で適当にプレビュー/サムネイルを作成すればいい。問題は、OGPだろうがTwitter Cardだろうが、どうやって表示させるのかは自分で実装しないといけないところ。しかし以前と異なり、現在はコーディングの部分を生成AIに任せればよい。OGP情報を取得しないということは、SSRF対策も不要ってこと? (知らんがな)
+</p>
+<h4>ファビコン</h4>
+<p>
+　このWebページもそうだけど、とにかくこのサイトは文字だらけ。表示させるimageが足りなさすぎる。ファビコンは20年くらい前に作ったもので、サイズが32×32ドットのまま。なんか現在はグーグル先生が48×48ドットを推奨しているらしいんで作り直してみたんだけど、またBMP形式にしちゃったな。あとrel属性もshortcut iconのままだ……これは別に直しとくか～。
+<blockquote>
+<a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=ja#guidelines">検索結果用のサイトのファビコンの設定 | Google 検索セントラル | Documentation | Google for Developers</a>
+</blockquote>
+</p>
+<h4>キャッシュの影響?</h4>
+<p>
+　やりたいことは、以下の二つ。
+</p>
+<ul>
+<li>A.個人サイトで、どこかの記事(自分が書いたものも含む)を引用する際、タイトル・画像・説明文をプレビュー/サムネイル表示させたい。</li>
+<li>B.SNSで個人サイトの記事(＝自分が書いたもの)を引用する際、タイトル・画像・説明文をプレビュー/サムネイル表示させたい。</li>
+</ul>
+<p>
+　OGPで引用先記事の情報を取得できることがわかった……けど、
+</p>
+<ul>
+<li>Aの場合、取得したOGP情報を表示させるロジックは自分で用意しないといけない。「生成AIに任せればよい」と書いたが、SSRF対策など何気に大変なので一旦保留。</li>
+<li>Bの場合、自分が書いている記事なので、metaタグに書きたいことを書けばいい。とゆーわけで、こっちを試してみるテスト←日本語ぉ!</li>
+</ul>
+<p>
+　テスト用の記事は「<a href="https://stic13jp.github.io/yokuwaka/yk3501.html">YOKUWAKA 35: 個人サイトとブログをHTTPS化 - HOLD Web Site</a>」。最初うまく表示されなかったので、
+</p>
+<ul>
+<li>足りないmetaタグがあるからだ!</li>
+<li>終了タグを書いていないからだ!</li>
+<li>画像ファイルがGIF形式だからだ! ちくしょう! だいなしにしやがった! お前はいつも(以下略)</li>
+</ul>
+<p>
+　と、のたうちまわっていたのだが、どうやらキャッシュが残っていたことが原因だったっぽい。
+<blockquote>
+<a href="https://zenn.dev/labbase/articles/6ed75bcaed0b42">Twitter(X)のOGPキャッシュ削除方法、OGPカード更新方法(2025年11月版)</a>
+</blockquote>
+</p><p>
+　キャッシュ以外の原因もあるっぽいのだが、とりあえずプレビュー/サムネイル表示されたのでOK。具体的に書いたmetaタグは、テスト用記事のソースを見たほうが早いと思うので見てください。
+</p><p>
+Create: 2026/12/05<br />
+</p>
+<hr />
+<a href="../index.html">Back to Top Page</a>
+</body>
+</html>
