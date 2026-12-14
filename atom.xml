@@ -12,9 +12,10 @@
 	<entry>
 		<title>Technical Note: OGP</title>
 		<link href="https://stic13jp.github.io/tech/ogp.html" />
+		<link rel="enclosure" href="https://stic13jp.github.io/image/stic09e.png" type="image/png" length="12673" />
 		<id>https://stic13jp.github.io/tech/ogp.html</id>
-		<updated>2026-12-14T16:30:00+09:00</updated>
 		<published>2026-12-05T04:00:00+09:00</published>
-		<summary>OGP</summary>
+		<updated>2026-12-14T16:30:00+09:00</updated>
+		<summary>リンク先記事をプレビュー/サムネイル表示してくれるOGP。Googleが推奨するファビコンのサイズ。X/TwitterでのOGPキャッシュ削除方法。</summary>
 	</entry>
 </feed>
