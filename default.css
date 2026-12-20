@@ -1,8 +1,8 @@
 @charset "utf-8";
 /*
 Title: default.css - HOLD Web Site
-Author: STIC <stic@yk.rim.or.jp>
-Update: 2025/06/14
+Author: STIC <stic13jp@gmail.com>
+Update: 2026/12/21
 */
 body {
 	background-color: #ffffff;
@@ -13,6 +13,9 @@ body {
 	width: 80%;
 	margin: 1em auto;
 	line-height: 1.5;
+	line-break: strict;
+/*	word-break: auto-phrase; */
+	text-autospace: normal;
 }
 div.menu {
 	float: left;
